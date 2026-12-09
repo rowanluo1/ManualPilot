@@ -1,0 +1,2 @@
+src/manualpilot/resources/application_v1.yaml -text
+src/manualpilot/resources/tokenizer/* -text

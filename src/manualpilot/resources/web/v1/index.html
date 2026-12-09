@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ManualPilot 问答与证据核对工作台，使用服务端任务、原始手册与引用记录。">
+  <title>ManualPilot · 证据调查工作台</title>
+  <link rel="icon" href="/workbench/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/workbench/assets/styles.css">
+  <script src="/workbench/assets/icons.js" defer></script>
+  <script src="/workbench/assets/app.js?v=agent-rerank-20261126" defer></script>
+</head>
+<body>
+  <a class="skip" href="#answerContent">跳到回答</a>
+  <div class="app-shell">
+    <nav class="rail" aria-label="主导航">
+      <a class="brand-mark" href="/workbench" aria-label="ManualPilot 首页"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 5h7l3 4 3-4h5v18h-6V12l-3 4-3-4v11H5z" fill="currentColor"/></svg></a>
+      <div class="nav-items">
+        <button class="rail-button active" data-nav="workspace" aria-current="page"><span data-icon="workspace"></span><span>调查</span></button>
+        <button class="rail-button" data-nav="library"><span data-icon="library"></span><span>文档</span></button>
+        <button class="rail-button" data-nav="examples"><span data-icon="play"></span><span>演示</span></button>
+      </div>
+      <button class="rail-button rail-bottom" id="settingsButton"><span data-icon="settings"></span><span>设置</span></button>
+    </nav>
+
+    <aside class="task-sidebar" aria-label="任务历史">
+      <div class="sidebar-brand">ManualPilot<span>设备手册调查工作台</span></div>
+      <button class="button primary new-task"><span data-icon="plus"></span>新建调查</button>
+      <label class="search-box"><span data-icon="search"></span><input id="taskSearch" type="search" aria-label="搜索任务" placeholder="搜索任务"></label>
+      <div class="sidebar-section"><span>最近任务</span><span class="count">0</span></div>
+      <div id="taskList" class="task-list"></div>
+      <div class="sidebar-foot"><span data-icon="shield"></span><div>本地工作台<span>来源可查 · 状态可追踪</span></div></div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button id="historyButton" class="icon-button history-button" aria-label="打开任务列表"><span data-icon="panel"></span></button><span class="mobile-brand">ManualPilot</span><span id="sectionTitle">调查工作台</span><span class="breadcrumb" id="breadcrumb">/ 新建调查</span></div>
+        <div class="topbar-right"><span id="connectionBadge" class="preview-badge" role="status">正在连接本机服务…</span><button class="icon-button mobile-new new-task" aria-label="新建调查"><span data-icon="plus"></span></button></div>
+      </header>
+
+      <div id="workspace" class="workspace">
+        <div class="mobile-tabs" role="tablist" aria-label="工作区域"><button id="answerTab" role="tab" aria-selected="true">回答</button><button id="sourceTab" role="tab" aria-selected="false">原文</button></div>
+        <section id="answerPanel" class="answer-pane" aria-label="问题与回答">
+          <div class="task-heading"><div><div class="heading-row"><h1 id="taskTitle">新建调查</h1><span id="taskStatus" class="status neutral">待提问</span></div><p id="taskMeta">选择手册后开始</p></div><button id="exportButton" class="icon-button" aria-label="导出当前任务" disabled><span data-icon="download"></span></button></div>
+          <div id="networkNotice" class="network-notice" role="status" hidden></div><div class="answer-scroll" id="answerContent" tabindex="-1"></div>
+          <form class="composer" id="questionForm">
+            <div class="composer-options"><label><span data-icon="file"></span><select id="manualSelect" aria-label="选择手册"><option value="">正在读取文档库…</option></select></label><button id="advancedButton" class="text-button" type="button"><span data-icon="sliders"></span>高级设置</button></div>
+            <div class="composer-input"><textarea id="questionInput" rows="2" aria-label="输入问题或补充条件" placeholder="输入问题，请注明设备型号与使用条件…"></textarea><button id="sendButton" class="send-button" type="submit" aria-label="开始调查"><span data-icon="arrow-up"></span></button></div>
+            <div class="composer-bottom"><span id="composerHint">正在读取服务状态…</span><span class="keyboard-hint">Ctrl ↵ 发送</span></div>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section id="sourcePanel" class="source-pane" aria-label="证据与原文">
+          <header class="source-heading"><div class="heading-row"><h2>证据与原文</h2><span class="source-count" id="sourceCount">0 条引用</span></div><p id="sourceDocument">选择引用或检索片段</p><div id="citationTabs" class="citation-tabs" aria-label="选择引用"></div></header>
+          <div id="sourceEmpty" class="source-empty"><span data-icon="file-search"></span><h3>从回答中的引用开始</h3><p>选择引用后，在这里核对原始页与对应文字。</p></div>
+          <div id="viewer" class="viewer" hidden>
+            <div class="pdf-toolbar"><div class="page-control"><button id="prevPage" class="icon-button small" aria-label="上一页"><span data-icon="chevron-left"></span></button><span id="pageLabel">1 / 3</span><button id="nextPage" class="icon-button small" aria-label="下一页"><span data-icon="chevron-right"></span></button></div><div class="zoom-control"><button id="zoomOut" class="icon-button small" aria-label="缩小原页"><span data-icon="minus"></span></button><output id="zoomLabel" aria-label="缩放比例">125%</output><button id="zoomIn" class="icon-button small" aria-label="放大原页"><span data-icon="plus"></span></button><a id="pdfLink" class="icon-button small" href="#" target="_blank" rel="noopener" aria-label="在新窗口打开原 PDF"><span data-icon="external"></span></a></div></div>
+            <div class="pdf-viewport" id="pdfViewport"><div id="pageCanvas" class="page-canvas"><img id="pageImage" alt="原始 PDF 页面"><svg id="highlightOverlay" aria-label="引用文字位置高亮" preserveAspectRatio="none"></svg></div><div id="imageError" class="image-error" hidden><p>原页加载失败</p><button id="retryImage" class="button secondary">重新加载原页</button></div></div>
+            <div class="source-detail">
+              <div class="location-row"><span id="locationLabel" class="location-label" role="status"></span><button id="retrySource" class="text-button">重新加载来源</button></div>
+              <p id="quoteText" class="quote-text"></p>
+              <div class="source-tools">
+                <button id="pageClues" class="text-button" type="button">型号与条件线索</button>
+                <button id="returnToReference" class="text-button" type="button" hidden>返回所选来源</button>
+              </div>
+              <p class="source-disclaimer">高亮仅说明原文位置，不代表答案语义已核验。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section id="library" class="full-page" hidden aria-label="本地文档库"></section>
+      <section id="examples" class="full-page" hidden aria-label="演示案例"></section>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle"><div class="dialog-heading"><h2 id="settingsTitle">工作台设置</h2><button class="icon-button" data-close="settingsDialog" aria-label="关闭设置"><span data-icon="close"></span></button></div><p class="muted">新任务使用下方策略。历史记录保留原有配置，不会被此选择修改。</p><label class="field-label" for="agentRanking">Agent 检索排序</label><select id="agentRanking"><option value="bm25">BM25 排序</option><option value="local_minilm">领域微调 MiniLM 重排</option></select><label class="field-label" for="strategySelect">证据组装方式</label><select id="strategySelect"><option value="rank">排名装包（默认）</option><option value="minimal_repair">必要性判定 + 最小修补</option><option value="guarded_repair">型号核验 + 按需修补（仅 BRX）</option></select><p class="helper">排名装包最多 6 次调用；增强策略最多 10 次。额度不足时由服务端拒绝或回退。</p><div class="settings-facts"><div><span>模型</span><b id="runtimeModel">正在读取…</b></div><div><span>服务模式</span><b id="runtimeMode">正在读取…</b></div><div><span>调用额度</span><b id="runtimeQuota">正在读取…</b></div></div><a class="button secondary legacy-link" href="/">打开旧工作台</a><button class="button primary" data-close="settingsDialog">返回工作台</button></dialog>
+  <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyTitle"><div class="dialog-heading"><h2 id="historyTitle">导航与任务</h2><button class="icon-button" data-close="historyDialog" aria-label="关闭任务列表"><span data-icon="close"></span></button></div><nav class="compact-nav" aria-label="紧凑导航"><button data-nav="workspace">调查</button><button data-nav="library">文档库</button><button data-nav="examples">演示案例</button><button id="mobileSettings">设置</button></nav><div id="mobileTasks" class="task-list"></div><button class="button primary new-task">新建调查</button></dialog>
+  <dialog id="pageCluesDialog" aria-labelledby="pageCluesTitle">
+    <div class="dialog-heading">
+      <h2 id="pageCluesTitle">型号与条件线索</h2>
+      <button class="icon-button" type="button" data-close="pageCluesDialog" aria-label="关闭线索"><span data-icon="close"></span></button>
+    </div>
+    <p id="pageCluesPage" class="muted"></p>
+    <p class="helper">来自本页文本的候选线索。请对照原页核实表格对应关系和参数适用范围。</p>
+    <div id="pageCluesContent" class="page-clues-content" aria-live="polite"></div>
+  </dialog>
+  <input type="file" id="previewFile" accept="application/pdf,.pdf" hidden>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

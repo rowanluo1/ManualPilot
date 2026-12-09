@@ -1,0 +1,7 @@
+{
+  "config_id": "manualpilot_application_v1",
+  "files": {
+    "application_v1.yaml": "780b138420dba9e8ce4e7c3dfcc7b52876ddcf12a223cbdc30e02f87af810da8",
+    "tokenizer/9b5ad71b2ce5302211f9c61530b329a4922fc6a4": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+  }
+}

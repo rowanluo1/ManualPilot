@@ -1,0 +1,70 @@
+baseline_id: manualpilot_application_v1
+schema_version: 1
+profile: standalone
+derived_from:
+  baseline_id: day1_existing_pipeline_20261022_v1
+  yaml_sha256: 052d76966eb397dbb1485bace9f1430798c8a3eff7c7f849a14871c7a5254d77
+  lock_sha256: 4b0345fe8a791b85fff151abd78e469547fb84659d5eaad168be82792f92ee21
+scope: Application defaults, not a new paper experiment or verification of the research
+  corpus.
+corpus: {}
+chunking:
+  unit: whitespace-delimited words, not tokens
+  page_bounded: true
+  size_words: 220
+  stride_words: 180
+  overlap_words: 40
+  minimum_remaining_words: 15
+  original_source_char_offsets: true
+retrieval:
+  method: BM25
+  scope: known_manual
+  top_k: 20
+  top_k_stage: after frozen method ranking, before budget packing
+  bm25:
+    k1: 1.2
+    b: 0.5
+    lexical_regex: '[a-z0-9]+(?:[._-][a-z0-9]+)*'
+    lowercase: true
+  reranker_enabled: false
+  scope_note: known_manual assumes the manual is supplied; unknown_corpus is a separately
+    reported existing arm
+packing:
+  complete_prompt_proxy_budget: 4000
+  tokenizer: cl100k_base
+  chat_envelope_proxy_tokens: 16
+  policy: whole-unit greedy, skip non-fitting units and already covered full spans;
+    no truncation; all methods identical policy
+  budget_includes: system + user(question/context/labels) + 16; not evidence-only
+    and not provider-native usage
+  cleaning: collapse horizontal whitespace, >2 newlines; maintain original source
+    char ranges
+generation:
+  model: deepseek-flash
+  temperature: 0
+  thinking: disabled
+  max_tokens: 1024
+  response_format:
+    type: json_object
+  stream: false
+  model_identity_note: deepseek-flash is the future default and existing Flash50 request
+    identifier; historical model identifiers remain unchanged; remote alias is not
+    a pinned weight version
+prompt:
+  system: Answer the industrial question using ONLY supplied evidence. Preserve equipment
+    model, value, unit, operating conditions, negation and exceptions. If the document
+    or retrieved evidence is insufficient, abstain. Return JSON {"answer":"concise
+    answer","abstain":true/false,"evidence":[{"doc_id":"source identifier","page":integer,"quote":"verbatim
+    supplied passage"}]}. Support every essential claim with source evidence. Do not
+    guess missing information.
+  system_sha256: f6d993e809c90ed66208c06e263a575e8e3486a8c048b1af463e4ac2aac0dcbb
+  user_template: '<manual_context>
+
+    {context}
+
+    </manual_context>
+
+    Question: {question}'
+  label_template: '[DOC {doc_id} PAGE {page} SOURCE_CHARS {char_start}:{char_end}]
+
+    {clean_text}'

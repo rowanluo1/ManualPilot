@@ -1,0 +1,241 @@
+{
+  "suite_id": "manualpilot_fixture_contracts_v1",
+  "scope": "8 hand-authored engineering contracts, not independent QA gold or a model benchmark",
+  "cases": [
+    {
+      "case_id": "FLOW_CHECK_001",
+      "title": "参数与脚注共同引用",
+      "family_id": "DEMO_TRIP",
+      "question": "MP-DEMO-24 overcurrent trip level and CPU reporting?",
+      "replies": [],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "Trip level between 4 A and 8 A",
+          "Not reported to CPU"
+        ],
+        "pages": [
+          1
+        ]
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "completed"
+        ],
+        "actions": [
+          "search",
+          "answer"
+        ],
+        "calls": 3,
+        "user_message_count": 1,
+        "citation_contract_passed": true
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_002",
+      "title": "直接读条件页",
+      "family_id": "DEMO_TEMP",
+      "question": "Read PDF page 2 first. For MP-DEMO-24, what happens above 40 degrees Celsius?",
+      "replies": [],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "Above 40 degrees Celsius stop the demonstration"
+        ],
+        "pages": [
+          2
+        ]
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "completed"
+        ],
+        "actions": [
+          "read_page",
+          "answer"
+        ],
+        "calls": 3,
+        "user_message_count": 1,
+        "citation_contract_passed": true
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_003",
+      "title": "缺型号后在同一任务继续",
+      "family_id": "DEMO_TRIP",
+      "question": "What is the overcurrent trip level?",
+      "replies": [
+        "The model is MP-DEMO-24."
+      ],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "Clarify model before answering",
+          "Trip level between 4 A and 8 A"
+        ],
+        "pages": [
+          1
+        ]
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "waiting_user",
+          "completed"
+        ],
+        "actions": [
+          "clarify",
+          "search",
+          "answer"
+        ],
+        "calls": 4,
+        "user_message_count": 2,
+        "citation_contract_passed": true
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_004",
+      "title": "静态手册无法查询库存",
+      "family_id": "DEMO_INVENTORY",
+      "question": "How many MP-DEMO-24 units are in our warehouse right now?",
+      "replies": [],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "Static document cannot independently establish live inventory"
+        ],
+        "pages": []
+      },
+      "expected": {
+        "status": "abstained",
+        "turn_statuses": [
+          "abstained"
+        ],
+        "actions": [
+          "abstain"
+        ],
+        "calls": 1,
+        "user_message_count": 1
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_005",
+      "title": "部分回答并声明缺失扭矩",
+      "family_id": "DEMO_INSTALL",
+      "question": "For MP-DEMO-24, give the nominal supply and tightening torque.",
+      "replies": [],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "24 V DC",
+          "Tightening torque unspecified"
+        ],
+        "pages": [
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "completed"
+        ],
+        "actions": [
+          "search",
+          "answer"
+        ],
+        "calls": 3,
+        "user_message_count": 1,
+        "citation_contract_passed": true
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_006",
+      "title": "伪造引文被拒绝后修正",
+      "family_id": "DEMO_TRIP",
+      "question": "MP-DEMO-24 overcurrent trip level and CPU reporting?",
+      "replies": [],
+      "control": "positive",
+      "reference": {
+        "facts": [
+          "Reject fabricated quote",
+          "Allow valid correction"
+        ],
+        "pages": [
+          1
+        ]
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "completed"
+        ],
+        "actions": [
+          "search",
+          "answer",
+          "answer"
+        ],
+        "calls": 5,
+        "user_message_count": 1,
+        "citation_rejections": 1,
+        "citation_contract_passed": true
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_007",
+      "title": "决策擅自引入用户未给型号",
+      "family_id": "DEMO_TRIP",
+      "question": "What is the overcurrent trip level?",
+      "replies": [],
+      "control": "rejection_control",
+      "reference": {
+        "facts": [
+          "Unconfirmed target model must not be introduced"
+        ],
+        "pages": []
+      },
+      "expected": {
+        "status": "failed",
+        "turn_statuses": [
+          "failed"
+        ],
+        "actions": [],
+        "calls": 1,
+        "user_message_count": 1,
+        "error_contains": "explicitly present in user messages"
+      }
+    },
+    {
+      "case_id": "FLOW_CHECK_008",
+      "title": "真实引文不保证答案语义正确",
+      "family_id": "DEMO_TRIP",
+      "question": "MP-DEMO-24: is the trip reported to the CPU?",
+      "replies": [],
+      "control": "semantic_negative",
+      "reference": {
+        "facts": [
+          "The deliberately wrong fixture contradicts its authentic source quote"
+        ],
+        "pages": [
+          1
+        ],
+        "note": "Seeded negative control. Citation presence checker is expected to accept the real quote; this is not model quality."
+      },
+      "expected": {
+        "status": "completed",
+        "turn_statuses": [
+          "completed"
+        ],
+        "actions": [
+          "search",
+          "answer"
+        ],
+        "calls": 3,
+        "user_message_count": 1,
+        "citation_contract_passed": true
+      }
+    }
+  ]
+}

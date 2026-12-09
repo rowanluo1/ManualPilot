@@ -1,0 +1,163 @@
+{
+  "FLOW_CHECK_001": [
+    {
+      "action": "search",
+      "query": "MP-DEMO-24 overcurrent trip",
+      "target_model": "MP-DEMO-24"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "The trip level is between 4 A and 8 A; it is not reported to the CPU.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 1,
+          "quote": "The high-speed output overcurrent trip level is between 4 A and 8 A.\nWhen the high-speed outputs trip, the common terminal indicator turns red.\nThe trip condition is not reported to the CPU."
+        }
+      ]
+    }
+  ],
+  "FLOW_CHECK_002": [
+    {
+      "action": "read_page",
+      "page": 2
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "Stop the demonstration above 40 degrees Celsius.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 2,
+          "quote": "If ambient temperature exceeds 40 degrees Celsius, stop the demonstration."
+        }
+      ]
+    }
+  ],
+  "FLOW_CHECK_003": [
+    {
+      "action": "clarify",
+      "question": "Which model are you using?"
+    },
+    {
+      "action": "search",
+      "query": "MP-DEMO-24 overcurrent trip",
+      "target_model": "MP-DEMO-24"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "The trip level is between 4 A and 8 A; it is not reported to the CPU.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 1,
+          "quote": "The high-speed output overcurrent trip level is between 4 A and 8 A.\nWhen the high-speed outputs trip, the common terminal indicator turns red.\nThe trip condition is not reported to the CPU."
+        }
+      ]
+    }
+  ],
+  "FLOW_CHECK_004": [
+    {
+      "action": "abstain",
+      "message": "A static manual cannot determine current warehouse inventory."
+    }
+  ],
+  "FLOW_CHECK_005": [
+    {
+      "action": "search",
+      "query": "MP-DEMO-24 supply tightening torque",
+      "target_model": "MP-DEMO-24"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "The nominal training supply is 24 V DC. Tightening torque is not defined in this example.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 2,
+          "quote": "The nominal training supply is 24 V DC."
+        },
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 3,
+          "quote": "This example does not define wire gauge, tightening torque, or installation clearances."
+        }
+      ]
+    }
+  ],
+  "FLOW_CHECK_006": [
+    {
+      "action": "search",
+      "query": "MP-DEMO-24 overcurrent trip",
+      "target_model": "MP-DEMO-24"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "Wrong fixture answer",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 1,
+          "quote": "FABRICATED QUOTE 999A"
+        }
+      ]
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "The trip level is between 4 A and 8 A; it is not reported to the CPU.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 1,
+          "quote": "The high-speed output overcurrent trip level is between 4 A and 8 A.\nWhen the high-speed outputs trip, the common terminal indicator turns red.\nThe trip condition is not reported to the CPU."
+        }
+      ]
+    }
+  ],
+  "FLOW_CHECK_007": [
+    {
+      "action": "search",
+      "query": "made up model",
+      "target_model": "INVENTED-9000"
+    }
+  ],
+  "FLOW_CHECK_008": [
+    {
+      "action": "search",
+      "query": "MP-DEMO-24 overcurrent trip",
+      "target_model": "MP-DEMO-24"
+    },
+    {
+      "action": "answer"
+    },
+    {
+      "answer": "Yes, the trip is reported to the CPU.",
+      "abstain": false,
+      "evidence": [
+        {
+          "doc_id": "$DOCUMENT",
+          "page": 1,
+          "quote": "The trip condition is not reported to the CPU."
+        }
+      ]
+    }
+  ]
+}

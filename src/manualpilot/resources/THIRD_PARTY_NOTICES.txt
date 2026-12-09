@@ -1,0 +1,10 @@
+ManualPilot bundles the cl100k_base tokenizer vocabulary for offline prompt-budget estimation.
+Origin: https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken
+SHA256: 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7
+Its local cache bytes match those previously used by the research workspace.
+The associated OpenAI tiktoken MIT license is retained in TIKTOKEN_LICENSE.txt.
+Upstream: https://github.com/openai/tiktoken
+
+This vocabulary is a prompt-budget proxy and is not the provider's native billing tokenizer.
+No OEM PDFs, research datasets, model responses, task databases, or API keys are bundled.
+Third-party runtime dependencies are installed separately and retain their upstream licenses.
